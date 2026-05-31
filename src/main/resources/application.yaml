@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: mariadb-local-mcp
+  datasource:
+    url: ${MARIADB_MCP_DATASOURCE_URL:jdbc:mariadb://localhost:3306/my_local_db}
+    username: ${MARIADB_MCP_DATASOURCE_USERNAME:root}
+    password: ${MARIADB_MCP_DATASOURCE_PASSWORD:root}
+    driver-class-name: org.mariadb.jdbc.Driver
+  ai:
+    mcp:
+      server:
+        name: mariadb-local-mcp
+        version: 0.0.1
+        type: SYNC
+
+app:
+  local-only: true
+  max-result-rows: ${MARIADB_MCP_MAX_RESULT_ROWS:100}
+  query-timeout-seconds: ${MARIADB_MCP_QUERY_TIMEOUT_SECONDS:10}
+  enable-write-tools: ${MARIADB_MCP_ENABLE_WRITE_TOOLS:true}
+  enable-destructive-tools: ${MARIADB_MCP_ENABLE_DESTRUCTIVE_TOOLS:false}
